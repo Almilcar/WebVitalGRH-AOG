@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+.hero-gradient-bg {
+  background: linear-gradient(90deg, #002b54 0%, #003a70 55%, #004a8f 100%);
+  position: relative;
+  z-index: 10;
+  overflow: visible !important; // CRÍTICO: Permite que el monitor pise el div blanco
+}
+
+.hero-tech-grid {
+  background-size: 55px 55px; 
+}
+
+h1 {
+  letter-spacing: -0.01em; 
+  span {
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 1px rgba(0, 194, 177, 0.2);
+  }
+}
+
+.z-30 {
+  z-index: 30 !important;
+}
+
+// Estilos de estadísticas
+.stat-item {
+  @apply flex flex-col items-center justify-center px-2;
+  strong { font-weight: 900; }
+}
+
+.stat-label {
+  @apply text-[9px] font-extrabold text-slate-400 leading-tight mt-1 uppercase;
+  letter-spacing: 0.15em;
+}
+
+// Suavizado del monitor
+img {
+  will-change: transform;
+}
+
+.grayscale {
+  filter: grayscale(100%);
+  transition: all 0.5s ease;
+  &:hover { filter: grayscale(0%); opacity: 1; }
+}

@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+nav a {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--opti-teal);
+    transition: width 0.3s ease;
+  }
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+.nav-link {
+  @apply text-[13px] font-bold text-[#1e293b] hover:text-[#00C7B1] transition-all duration-300 relative;
+  
+  &.active {
+    @apply text-[#00C7B1];
+    &::after {
+      content: '';
+      @apply absolute -bottom-1 left-0 w-full h-0.5 bg-[#00C7B1];
+    }
+  }
+}
+
+// Ajuste para que los iconos de FA se alineen perfectamente con el texto
+i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,73 @@
+// Sombras corporativas personalizadas (para Tailwind)
+.shadow-card-premium {
+  box-shadow: 0 20px 50px -10px rgba(0, 74, 143, 0.15);
+}
+
+// Estilo de Sectores Mini (Barra Azul)
+.sector-mini {
+  @apply flex flex-col items-center text-center gap-3.5;
+  i { @apply text-3xl opacity-90 transition-transform; }
+  span { @apply text-[10px] font-extrabold uppercase tracking-widest leading-tight px-1; }
+  &:hover i { transform: translateY(-3px); }
+}
+
+// Cards de beneficios pequeños (Mantenemos minimalismo gris)
+.benefit-card-mini {
+  @apply bg-gray-50/50 p-5 h-[120px] rounded-2xl border border-gray-100 text-center flex flex-col items-center justify-center transition-all duration-300;
+  i { @apply text-[#0071bc] text-2xl mb-2.5 transition-transform; }
+  h4 { @apply text-[10px] font-black text-slate-800 uppercase leading-tight; }
+  &:hover { @apply bg-white shadow-xl -translate-y-1.5 border-transparent; i { transform: scale(1.1); } }
+}
+
+// TARJETAS VISUALES PREMIUM (DISEÑO FIGMA CON BORDES MÁS SUAVES)
+.image-card-premium {
+  @apply relative h-[280px] rounded-[2rem] overflow-hidden shadow-sm transition-all duration-500;
+  
+  .img-wrapper {
+    @apply relative w-full h-full;
+    &::after { // Overlay oscuro premium
+      content: '';
+      @apply absolute inset-0 bg-[#004a8f]/50;
+    }
+    img { @apply w-full h-full object-cover transition-transform duration-700 group-hover:scale-110; }
+  }
+
+  .content-mask {
+    @apply absolute inset-0 flex flex-col items-center justify-end p-5 text-center z-10;
+    
+    // La curva blanca del diseño
+    &::before {
+      content: '';
+      @apply absolute bottom-0 left-0 right-0 h-[68%] bg-white;
+      clip-path: ellipse(90% 68% at 50% 100%);
+      z-index: -1;
+    }
+
+    .icon-box {
+      @apply w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md mb-3 border-2 border-white;
+      i { @apply text-[#0071bc] text-xl; }
+    }
+
+    h4 { @apply text-[12px] font-black text-slate-800 uppercase mb-1.5 leading-tight; }
+    p { @apply text-[9px] text-gray-400 font-medium leading-relaxed px-1; }
+  }
+
+  &:hover { 
+    @apply -translate-y-2.5 shadow-2xl;
+    .img-wrapper img { transform: scale(1.05); }
+  }
+}
+
+// Tipografía y Listas
+h2 {
+  letter-spacing: -0.04em;
+}
+
+ul li i {
+  @apply transition-transform;
+  &:hover { transform: scale(1.1); }
+}
+
+[data-aos] {
+  transition: all 0.6s ease-out;
+}

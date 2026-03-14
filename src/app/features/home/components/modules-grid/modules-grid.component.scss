@@ -1,0 +1,40 @@
+.module-card {
+  @apply bg-white rounded-xl overflow-hidden border border-slate-100 flex flex-col transition-all duration-300;
+  height: 230px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+
+  &:hover {
+    @apply shadow-2xl -translate-y-2;
+  }
+}
+
+.module-header {
+  @apply p-4 flex items-center gap-3 min-h-[60px];
+  .module-id { @apply text-white font-black text-xl opacity-90; }
+  .module-title { @apply text-white font-bold text-[10px] uppercase tracking-tighter leading-tight; }
+}
+
+.module-body {
+  @apply p-4 flex-1 flex flex-col justify-between;
+}
+
+.module-icon {
+  @apply w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-xl text-[#0071bc] shrink-0;
+}
+
+.module-subtitle { @apply text-slate-800 font-bold text-[11px] mb-0.5; }
+.module-text { @apply text-slate-400 text-[9px] leading-relaxed; }
+
+.module-footer {
+  @apply flex items-center justify-between mt-auto;
+}
+
+.btn-module {
+  @apply flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-full border border-slate-100 
+         text-[9px] font-black text-slate-400 uppercase tracking-widest transition-colors;
+}
+
+.module-stat {
+  @apply w-10 h-10 rounded-full border-4 border-slate-50 flex items-center justify-center 
+         text-[#00c2b1] text-[11px] font-black shadow-inner;
+}
